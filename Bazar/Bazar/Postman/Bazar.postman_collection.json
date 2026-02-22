@@ -1,503 +1,158 @@
 {
   "info": {
-    "_postman_id": "7c0e6ff8-bd2d-4d26-90ca-3ce6f42d1e0f",
-    "name": "Bazar",
-    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "52084567",
-    "_collection_link": "https://go.postman.co/collection/52084567-7c0e6ff8-bd2d-4d26-90ca-3ce6f42d1e0f?source=collection_link"
+    "name": "Bazar API",
+    "description": "Colección de endpoints para el proyecto Bazar (Spring Boot + MySQL). Incluye operaciones sobre productos, clientes y ventas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
   "item": [
     {
-      "name": "GET Productos Bazar",
-      "event": [
+      "name": "Productos",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
+          "name": "GET - Listar productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/productos",
+            "description": "Obtiene el listado completo de productos."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Top productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/productos/top?limit=5",
+            "description": "Obtiene los productos más vendidos (o criterio definido en el service)."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Productos con stock bajo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/productos/stock_bajo",
+            "description": "Lista productos con stock bajo."
+          },
+          "response": []
+        },
+        {
+          "name": "GET - Productos sin stock",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/productos/sin_stock",
+            "description": "Lista productos sin stock."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT - Reponer stock de producto",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/productos/reponer/1?cantidad=10",
+            "description": "Repone stock del producto indicado."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE - Eliminar producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/productos/eliminar/2",
+            "description": "Elimina un producto por ID."
+          },
+          "response": []
         }
-      ],
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"nombre\": \"Mate de acero\",\n    \"marca\": \"Matero\",\n    \"costo\": 16500.0,\n    \"cantidad\": 28.0\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/productos",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "productos"
-          ]
-        },
-        "description": "GET Productos proyecto Bazar"
-      },
-      "response": []
+      ]
     },
     {
-      "name": "GET Clientes Bazar",
-      "event": [
+      "name": "Clientes",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
+          "name": "PUT - Editar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idCliente\": 1,\n  \"nombre\": \"Cliente\",\n  \"apellido\": \"Demo\",\n  \"dni\": \"30000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/bazar/clientes/editar/1",
+            "description": "Edita un cliente existente."
+          },
+          "response": []
         }
-      ],
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n        \"idCliente\": 1,\n        \"nombre\": \"Matias Ezequiel\",\n        \"apellido\": \"Caubet\",\n        \"dni\": \"30111222\"\n    }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/clientes/editar/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "clientes",
-            "editar",
-            "1"
-          ]
-        }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "GET Ventas Bazar",
-      "event": [
+      "name": "Ventas",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": " {\n    \"fecha\": \"2026-02-10\",\n    \"total\": 92000.0,\n    \"cliente\": { \"idCliente\": 20 },\n    \"productos\": [\n      { \"codigo\": 4 },\n      { \"codigo\": 10 },\n      { \"codigo\": 20 },\n      { \"codigo\": 1 }\n    ]\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+          "name": "POST - Crear venta",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-02-01\",\n  \"total\": 7700.0,\n  \"cliente\": { \"idCliente\": 1 },\n  \"productos\": [\n    { \"codigo\": 1 },\n    { \"codigo\": 11 },\n    { \"codigo\": 5 }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/bazar/ventas/crear",
+            "description": "Crea una venta con cliente y productos existentes."
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:8080/bazar/ventas",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "ventas"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET TOP Productos Bazar",
-      "event": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"nombre\": \"Mate de acero\",\n    \"marca\": \"Matero\",\n    \"costo\": 16500.0,\n    \"cantidad\": 28.0\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+          "name": "GET - Listar ventas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/ventas",
+            "description": "Obtiene el listado de ventas."
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:8080/bazar/productos/top?limit=5",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "productos",
-            "top"
-          ],
-          "query": [
-            {
-              "key": "limit",
-              "value": "5"
-            }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Put Productos Bazar reponer",
-      "event": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"fecha\": \"2026-02-01\",\n    \"total\": 7700.0,\n    \"cliente\": { \"idCliente\": 1 },\n    \"productos\": [\n      { \"codigo\": 1 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 }\n    ]\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
+          "name": "GET - Productos de una venta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/ventas/productos/1",
+            "description": "Devuelve los productos asociados a una venta."
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:8080/bazar/productos/reponer/1?cantidad=10",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "productos",
-            "reponer",
-            "1"
-          ],
-          "query": [
-            {
-              "key": "cantidad",
-              "value": "10"
-            }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET Productos Bazar stock bajo",
-      "event": [
         {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
+          "name": "DELETE - Eliminar venta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/bazar/ventas/eliminar/20",
+            "description": "Elimina una venta por ID."
+          },
+          "response": []
         }
-      ],
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"fecha\": \"2026-02-01\",\n    \"total\": 7700.0,\n    \"cliente\": { \"idCliente\": 1 },\n    \"productos\": [\n      { \"codigo\": 1 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 }\n    ]\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/productos/stock_bajo",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "productos",
-            "stock_bajo"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET Productos Bazar sin stock",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"fecha\": \"2026-02-01\",\n    \"total\": 7700.0,\n    \"cliente\": { \"idCliente\": 1 },\n    \"productos\": [\n      { \"codigo\": 1 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 }\n    ]\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/productos/sin_stock",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "productos",
-            "sin_stock"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "DELETE ventas Bazar",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"fecha\": \"2026-02-01\",\n    \"total\": 7700.0,\n    \"cliente\": { \"idCliente\": 1 },\n    \"productos\": [\n      { \"codigo\": 1 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 }\n    ]\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/ventas/eliminar/20",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "ventas",
-            "eliminar",
-            "20"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "DELETE productos Bazar",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n    \"fecha\": \"2026-02-01\",\n    \"total\": 7700.0,\n    \"cliente\": { \"idCliente\": 1 },\n    \"productos\": [\n      { \"codigo\": 1 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 },\n      { \"codigo\": 11 }\n    ]\n  }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/productos/eliminar/2",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "productos",
-            "eliminar",
-            "2"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "PUT Clientes Bazar editar",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "exec": [
-              "pm.test(\"Successful POST request\", function () {",
-              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
-              "});",
-              ""
-            ],
-            "type": "text/javascript",
-            "packages": {},
-            "requests": {}
-          }
-        }
-      ],
-      "request": {
-        "method": "PUT",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n        \"idCliente\": 1,\n        \"nombre\": \"Matias Ezequiel\",\n        \"apellido\": \"Caubet\",\n        \"dni\": \"30111222\"\n    }",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/bazar/clientes/editar/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "bazar",
-            "clientes",
-            "editar",
-            "1"
-          ]
-        }
-      },
-      "response": []
+      ]
     }
   ]
 }
