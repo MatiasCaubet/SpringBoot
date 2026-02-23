@@ -1,7 +1,5 @@
 package com.supermercado.supermercado.Controller;
 
-
-import com.supermercado.supermercado.DTO.ProductoDTO;
 import com.supermercado.supermercado.DTO.SucursalDTO;
 import com.supermercado.supermercado.Service.SucursalService;
 import org.springframework.beans.factory.annotation.Autowired;

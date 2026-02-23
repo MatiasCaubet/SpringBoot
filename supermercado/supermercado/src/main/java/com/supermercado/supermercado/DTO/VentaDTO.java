@@ -2,7 +2,6 @@ package com.supermercado.supermercado.DTO;
 
 
 import lombok.*;
-
 import java.time.LocalDate;
 import java.util.List;
 
@@ -16,7 +15,6 @@ public class VentaDTO {
     private LocalDate fecha;
     private String estado;
     private Long sucursalId;
-
     private List<DetalleVentaDTO> detalleVentas;
     private Double total;
 }

@@ -1,7 +1,6 @@
 package com.supermercado.supermercado.Service;
 
 import com.supermercado.supermercado.DTO.SucursalDTO;
-import com.supermercado.supermercado.Model.Sucursal;
 
 import java.util.List;
 

@@ -9,7 +9,6 @@ import com.supermercado.supermercado.Repository.VentaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 
@@ -38,9 +37,14 @@ public class ProductoService implements IProductoService {
         return Mapper.toDTO(repositorio.save(producto));
     }
 
+    private Producto buscarProductoPorId(Long id) {
+        return repositorio.findById(id).orElseThrow(() -> new NotFoundException("No existe el producto con el id"+ id));
+    }
+
+
     @Override
     public ProductoDTO actualizarProducto(Long id, ProductoDTO productoDTO) {
-        var producto = repositorio.findById(id).orElseThrow(() -> new NotFoundException("No se encontró el producto buscado"));
+        Producto producto = buscarProductoPorId(id);
 
         producto.setNombre(productoDTO.getNombre());
         producto.setCategoria(productoDTO.getCategoria());

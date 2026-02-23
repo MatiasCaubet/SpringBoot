@@ -10,7 +10,7 @@ import lombok.*;
 public class DetalleVentaDTO {
     private Long id;
     private String nombre;
-    private int cantidad;
-    private double precio;
-    private double subtotal;
+    private Integer cantidad;
+    private Double precio;
+    private Double subtotal;
 }

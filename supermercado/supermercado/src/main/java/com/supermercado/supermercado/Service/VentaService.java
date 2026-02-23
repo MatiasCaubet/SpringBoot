@@ -1,8 +1,8 @@
 package com.supermercado.supermercado.Service;
 
-
 import com.supermercado.supermercado.DTO.DetalleVentaDTO;
 import com.supermercado.supermercado.DTO.VentaDTO;
+import com.supermercado.supermercado.Exception.IllegalArgumentException;
 import com.supermercado.supermercado.Exception.NotFoundException;
 import com.supermercado.supermercado.Mapper.Mapper;
 import com.supermercado.supermercado.Model.DetalleVenta;
@@ -14,7 +14,6 @@ import com.supermercado.supermercado.Repository.SucursalRepository;
 import com.supermercado.supermercado.Repository.VentaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.LinkedList;
 import java.util.List;
 
@@ -44,11 +43,11 @@ public class VentaService implements IVentaService {
 
     @Override
     public VentaDTO crearVenta(VentaDTO venta) {
-        if (venta== null) throw new RuntimeException("No existe ninguna venta");
-        if (venta.getSucursalId() == null) throw new RuntimeException("No existe ninguna sucursal asociada a la venta");
-        if (venta.getDetalleVentas() == null) throw new RuntimeException("No existe ninguna detalle de venta asociado a la venta");
+        if (venta== null) throw new IllegalArgumentException("No existe ninguna venta");
+        if (venta.getSucursalId() == null) throw new IllegalArgumentException("No existe ninguna sucursal asociada a la venta");
+        if (venta.getDetalleVentas() == null) throw new IllegalArgumentException("No existe ninguna detalle de venta asociado a la venta");
 
-        Sucursal sucursal = repositorioSucursal.findById(venta.getSucursalId()).orElse((null));
+        Sucursal sucursal = repositorioSucursal.findById(venta.getSucursalId()).orElse(null);
         if (sucursal==null) throw new NotFoundException("No se encontró la sucursal asociada a la venta");
 
         Venta vent = new Venta();
@@ -84,31 +83,34 @@ public class VentaService implements IVentaService {
 
     }
 
+    private Venta buscarVentaPorId(Long id){
+        return repositorioVenta.findById(id).orElseThrow(() -> new NotFoundException("No existe una venta con el id "+ id));
+    }
+
     @Override
     public VentaDTO actualizarVenta(Long id, VentaDTO venta) {
-        repositorioVenta.findById(id).orElseThrow(() -> new NotFoundException("No existe ninguna venta"));
-        Venta nuevaVenta= new Venta();
-        if (venta.getFecha()!=null) nuevaVenta.setFecha(venta.getFecha());
-        if (venta.getEstado()!=null) nuevaVenta.setEstado(venta.getEstado());
-        if (venta.getTotal()!=null) nuevaVenta.setTotal(venta.getTotal());
+        Venta v = buscarVentaPorId(id);
+
+        if (venta.getFecha()!=null) v.setFecha(venta.getFecha());
+        if (venta.getEstado()!=null) v.setEstado(venta.getEstado());
+        if (venta.getTotal()!=null) v.setTotal(venta.getTotal());
+
         if (venta.getSucursalId()!=null){
             Sucursal sucursal= repositorioSucursal.findById(venta.getSucursalId()).orElse((null));
             if (sucursal==null){
                 throw new NotFoundException("la sucursal asociada a la venta no existe");
             }
-            nuevaVenta.setSucursal(sucursal);
+            v.setSucursal(sucursal);
         }
-        return Mapper.toDTO(repositorioVenta.save(nuevaVenta));
+        return Mapper.toDTO(repositorioVenta.save(v));
 
     }
 
     @Override
     public void eliminarVenta(Long id) {
-        Venta venta = repositorioVenta.findById(id).orElse(null);
-        if (venta == null) throw new RuntimeException("No existe ninguna venta");
+        this.buscarVentaPorId(id);
         repositorioVenta.deleteById(id);
         }
-
 
     }
 

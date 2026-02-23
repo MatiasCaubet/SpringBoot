@@ -1,6 +1,5 @@
 package com.supermercado.supermercado.Model;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,13 +13,13 @@ public class DetalleVenta {
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         private Long id;
-        private int cantidad;
+        private Integer cantidad;
         @ManyToOne (fetch = FetchType.LAZY)
         @JoinColumn(name ="ventaID")
         private Venta venta;
         @ManyToOne (fetch = FetchType.LAZY)
         @JoinColumn(name="productoId")
         private Producto producto;
-        private double precio;
+        private Double precio;
 
 }

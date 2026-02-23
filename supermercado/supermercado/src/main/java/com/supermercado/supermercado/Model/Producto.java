@@ -1,6 +1,5 @@
 package com.supermercado.supermercado.Model;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,8 +18,8 @@ public class Producto {
     private Long id;
     private String nombre;
     private String categoria;
-    private double precio;
-    private int cantidad;
+    private Double precio;
+    private Integer cantidad;
 
 
 

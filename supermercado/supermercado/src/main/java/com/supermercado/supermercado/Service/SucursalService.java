@@ -1,13 +1,11 @@
 package com.supermercado.supermercado.Service;
 
-
 import com.supermercado.supermercado.DTO.SucursalDTO;
 import com.supermercado.supermercado.Mapper.Mapper;
 import com.supermercado.supermercado.Model.Sucursal;
 import com.supermercado.supermercado.Repository.SucursalRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -23,7 +21,7 @@ public class SucursalService implements ISucursalService {
     @Override
     public SucursalDTO crearSucursal(SucursalDTO sucursalDTO) {
       Sucursal sucursal = Sucursal.builder()
-              .ID(sucursalDTO.getID())
+              .ID(sucursalDTO.getId())
               .nombre(sucursalDTO.getNombre())
               .direccion(sucursalDTO.getDireccion())
               .build();
@@ -31,9 +29,15 @@ public class SucursalService implements ISucursalService {
 
     }
 
+    private Sucursal buscarSucursalPorId(Long id){
+        Sucursal sucursal = repositorio.findById(id).orElseThrow(() -> new RuntimeException("No existe una sucursal con el id"+ id));
+        return sucursal;
+    }
+
+
     @Override
     public SucursalDTO actualizarSucursal(Long id, SucursalDTO sucursalDTO) {
-        Sucursal sucursal = repositorio.findById(id).orElseThrow(() -> new RuntimeException("Sucursal no encontrado"));
+        Sucursal sucursal= this.buscarSucursalPorId(id);
 
         sucursal.setNombre(sucursalDTO.getNombre());
         sucursal.setDireccion(sucursalDTO.getDireccion());
@@ -43,10 +47,7 @@ public class SucursalService implements ISucursalService {
 
     @Override
     public void eliminarSucursal(Long id) {
-
-        if (!repositorio.existsById(id)) {
-            throw new RuntimeException("Sucursal no encontrado");
-        }
+        this.buscarSucursalPorId(id);
         repositorio.deleteById(id);
 
     }
