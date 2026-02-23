@@ -1,0 +1,435 @@
+{
+  "info": {
+    "_postman_id": "9b0f8e7a-2f14-4a16-b4c9-19b3a5e1d001",
+    "name": "Note App - Notas y Tags (Completa)",
+    "description": "Colección para probar la app de notas (Spring Boot + React). Incluye CRUD de notas y tags, archivado/desarchivado, asociación de tags y filtros por tag.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "notaId1", "value": "" },
+    { "key": "notaId2", "value": "" },
+    { "key": "notaId3", "value": "" },
+    { "key": "notaId4", "value": "" },
+    { "key": "notaId5", "value": "" },
+    { "key": "tagId1", "value": "" },
+    { "key": "tagId2", "value": "" },
+    { "key": "tagId3", "value": "" },
+    { "key": "tagId4", "value": "" },
+    { "key": "tagId5", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 - Notas (POST crear x5)",
+      "item": [
+        {
+          "name": "POST Crear Nota 1 - ideas para tesis",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/notas/crear",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Ideas para tesis\",\n  \"contenido\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer laoreet, eros non malesuada porta, augue dui tincidunt lectus, sit amet ultricies risus nulla at ipsum. Sed consequat, lorem sed placerat tempor, justo massa faucibus augue, non rutrum turpis nibh vitae lorem. Curabitur finibus sem vel justo posuere, nec vehicula elit malesuada.\",\n  \"archivada\": false,\n  \"fechaCreacion\": \"2026-02-22\",\n  \"fechaModificacion\": \"2026-02-22\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('notaId1', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Nota 2 - recetas para cena",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/notas/crear",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Recetas para cena\",\n  \"contenido\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis a dignissim odio. Suspendisse potenti. Cras ac nisl nec sapien iaculis volutpat. Integer sagittis tortor id sem sagittis, non ullamcorper elit finibus. Vivamus posuere, lectus in volutpat fermentum, urna mi mattis lectus, et mattis augue lorem a justo. Pellentesque habitant morbi tristique senectus et netus.\",\n  \"archivada\": false,\n  \"fechaCreacion\": \"2026-02-22\",\n  \"fechaModificacion\": \"2026-02-22\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('notaId2', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Nota 3 - lista de tareas semanales",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/notas/crear",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Lista de tareas semanales\",\n  \"contenido\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent gravida, justo in dignissim malesuada, turpis purus suscipit purus, non posuere lorem nibh vitae dolor. Sed porttitor, ipsum quis pellentesque interdum, neque massa feugiat ligula, at rhoncus justo urna ut erat. Aliquam erat volutpat. Quisque volutpat sodales enim, sed pretium massa porta a.\",\n  \"archivada\": false,\n  \"fechaCreacion\": \"2026-02-22\",\n  \"fechaModificacion\": \"2026-02-22\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('notaId3', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Nota 4 - contactos de gimnasios",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/notas/crear",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Contactos de gimnasios\",\n  \"contenido\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus posuere, orci sed egestas eleifend, est justo luctus nunc, in dapibus nibh elit sed neque. Maecenas ac lacinia ex. Nulla facilisi. In nec purus lorem. Etiam sit amet lectus egestas, pretium risus sit amet, ultrices tortor. Donec nec ultrices enim. In a dui vel lorem tempus pulvinar.\",\n  \"archivada\": false,\n  \"fechaCreacion\": \"2026-02-22\",\n  \"fechaModificacion\": \"2026-02-22\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('notaId4', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Nota 5 - resumenes de ideas para viajes este año",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/notas/crear",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Resumenes de ideas para viajes este año\",\n  \"contenido\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc luctus ante ac sem lacinia, vel luctus velit laoreet. Sed id nibh vel justo laoreet bibendum. Integer fringilla pretium ipsum, sit amet facilisis lorem aliquam eu. Phasellus feugiat, risus ac fermentum vulputate, arcu odio laoreet neque, quis lacinia turpis sem in risus. Morbi et eros non lorem aliquet molestie.\",\n  \"archivada\": false,\n  \"fechaCreacion\": \"2026-02-22\",\n  \"fechaModificacion\": \"2026-02-22\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('notaId5', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 - Tags (POST crear x5)",
+      "item": [
+        {
+          "name": "POST Crear Tag 1 - tesis",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tags/crear",
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"tesis\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('tagId1', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Tag 2 - cocina",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tags/crear",
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"cocina\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('tagId2', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Tag 3 - tareas",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tags/crear",
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"tareas\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('tagId3', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Tag 4 - gimnasio",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tags/crear",
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"gimnasio\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('tagId4', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Crear Tag 5 - viajes",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tags/crear",
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"viajes\"\n}" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const r = pm.response.json();",
+                  "if (r && r.id) pm.collectionVariables.set('tagId5', r.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 - Notas (GET/PUT/PATCH/DELETE)",
+      "item": [
+        {
+          "name": "GET Listar todas las notas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas"
+          }
+        },
+        {
+          "name": "GET Listar notas activas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas?archivada=false"
+          }
+        },
+        {
+          "name": "GET Listar notas archivadas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas?archivada=true"
+          }
+        },
+        {
+          "name": "GET Buscar nota por ID (notaId1)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas/{{notaId1}}"
+          }
+        },
+        {
+          "name": "PUT Editar nota 2 (notaId2)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/notas/{{notaId2}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Recetas para cena (actualizada)\",\n  \"contenido\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nota editada para probar PUT. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer ac odio sed mauris faucibus volutpat. Nunc non lorem nec elit aliquam gravida.\",\n  \"archivada\": false,\n  \"fechaCreacion\": \"2026-02-22\",\n  \"fechaModificacion\": \"2026-02-23\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH Archivar nota 1 (notaId1)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notas/{{notaId1}}/archivar"
+          }
+        },
+        {
+          "name": "PATCH Archivar nota 5 (notaId5)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notas/{{notaId5}}/archivar"
+          }
+        },
+        {
+          "name": "PATCH Desarchivar nota 5 (notaId5)",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notas/{{notaId5}}/desarchivar"
+          }
+        },
+        {
+          "name": "DELETE Eliminar nota 4 (notaId4)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/notas/{{notaId4}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Tags (GET/DELETE)",
+      "item": [
+        {
+          "name": "GET Listar tags",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tags"
+          }
+        },
+        {
+          "name": "GET Buscar tag por ID (tagId1)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/tags/{{tagId1}}"
+          }
+        },
+        {
+          "name": "DELETE Eliminar tag 5 (tagId5)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/tags/{{tagId5}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Relación Nota-Tag + Filtros",
+      "item": [
+        {
+          "name": "POST Agregar tag tesis a nota 1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/notas/{{notaId1}}/tags/{{tagId1}}"
+          }
+        },
+        {
+          "name": "POST Agregar tag cocina a nota 2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/notas/{{notaId2}}/tags/{{tagId2}}"
+          }
+        },
+        {
+          "name": "POST Agregar tag tareas a nota 3",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/notas/{{notaId3}}/tags/{{tagId3}}"
+          }
+        },
+        {
+          "name": "POST Agregar tag gimnasio a nota 4",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/notas/{{notaId4}}/tags/{{tagId4}}"
+          }
+        },
+        {
+          "name": "POST Agregar tag viajes a nota 5",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/notas/{{notaId5}}/tags/{{tagId5}}"
+          }
+        },
+        {
+          "name": "GET Filtrar por tag=tesis (sin archivada)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas/filtrar?tag=tesis"
+          }
+        },
+        {
+          "name": "GET Filtrar por tag=tesis y archivada=true",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas/filtrar?tag=tesis&archivada=true"
+          }
+        },
+        {
+          "name": "GET Filtrar por tag=cocina y archivada=false",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notas/filtrar?tag=cocina&archivada=false"
+          }
+        },
+        {
+          "name": "DELETE Quitar tag cocina de nota 2",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/notas/{{notaId2}}/tags/{{tagId2}}"
+          }
+        }
+      ]
+    }
+  ]
+}
