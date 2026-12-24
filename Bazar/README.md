@@ -1,8 +1,13 @@
 # Bazar API
 
+[Guía de instalación y pruebas](../README.md) · [English](../README.md#english)
+
+I built this API to review daily sales and find products with fewer than five units in stock.
+
+
 ## Descripción
 
-API REST desarrollada con Spring Boot y Java 21 para la gestión de un bazar. En este proyecto aplico conocimientos adquiridos en la universidad, así como en cursos realizados por mi cuenta.
+API REST desarrollada con Spring Boot y Java 25 para la gestión de un bazar. En este proyecto aplico conocimientos adquiridos en la universidad, así como en cursos realizados por mi cuenta.
 
 Esta API permite administrar:
 
@@ -72,9 +77,11 @@ Además, incluye consultas específicas como:
 
 ## Cómo correrlo
 
+Ejecutá Maven desde la carpeta Bazar. También podés usar [Docker Compose](../README.md) desde la raíz.
+
 ### 1) Requisitos
 
-- Java (JDK 17+)
+- Java 25
 - MySQL corriendo localmente
 - Maven (o correr desde IntelliJ)
 
