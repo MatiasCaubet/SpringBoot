@@ -86,6 +86,71 @@ jobs:
           test "$status" = 400
           test "$(get_list "$ENDPOINT")" = "$before"
           test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/no-such-route")" = 404
+          python3 - <<'PY'
+          import json, os
+          from urllib.request import Request, urlopen
+
+          def call(path, method="GET", body=None):
+              payload = None if body is None else json.dumps(body).encode()
+              request = Request("http://127.0.0.1:8080" + path, method=method, data=payload,
+                                headers={"Content-Type": "application/json"})
+              with urlopen(request, timeout=10) as response:
+                  data = response.read()
+                  if method == "GET":
+                      return json.loads(data)
+
+          def find(path, field, expected):
+              matches = [row for row in call(path) if row[field] == expected]
+              assert len(matches) == 1, (path, expected, len(matches))
+              return matches[0]
+
+          def key(row, *names):
+              for name in names:
+                  if row.get(name) is not None:
+                      return row[name]
+              raise AssertionError(list(row))
+
+          def remove(path, delete_path, field, value):
+              call(delete_path, "DELETE")
+              assert all(row[field] != value for row in call(path)), path
+
+          if os.environ["ENDPOINT"] == "/notas":
+              note = dict(titulo="Nota CI", contenido="Prueba", archivada=False,
+                          fechaCreacion="2026-02-22", fechaModificacion="2026-02-22")
+              call("/notas/crear", "POST", note)
+              row = find("/notas?archivada=false", "titulo", note["titulo"])
+              url = "/notas/" + str(key(row, "id", "idNota", "idNote", "noteId"))
+              assert call(url)["titulo"] == note["titulo"]
+              call(url + "/archivar", "PATCH")
+              assert find("/notas?archivada=true", "titulo", note["titulo"])["archivada"]
+              call(url + "/desarchivar", "PATCH")
+              assert not call(url)["archivada"]
+              remove("/notas", url, "titulo", note["titulo"])
+          elif os.environ["ENDPOINT"] == "/api/productos":
+              for path, obj, primary in (
+                  ("/api/sucursales", dict(nombre="Centro CI", direccion="Calle 1"), "idSucursal"),
+                  ("/api/productos", dict(nombre="Arroz CI", categoria="Alimentos", precio=120, cantidad=40), "idProducto")
+              ):
+                  call(path, "POST", obj)
+                  row = find(path, "nombre", obj["nombre"])
+                  url = path + "/" + str(key(row, "id", primary, "codigo", "productoId", "sucursalId"))
+                  obj["nombre"] += " editado"
+                  call(url, "PUT", obj)
+                  find(path, "nombre", obj["nombre"])
+                  remove(path, url, "nombre", obj["nombre"])
+          else:
+              path = "/bazar/clientes"
+              client = dict(nombre="Cliente CI", apellido="Prueba", dni="00000001")
+              call(path + "/crear", "POST", client)
+              row = find(path, "nombre", client["nombre"])
+              pk = key(row, "idCliente", "id", "id_cliente")
+              url = path + "/" + str(pk)
+              assert call(url)["apellido"] == client["apellido"]
+              client.update(nombre="Cliente editado", idCliente=pk)
+              call(path + "/editar/" + str(pk), "PUT", client)
+              assert call(url)["nombre"] == client["nombre"]
+              remove(path, path + "/eliminar/" + str(pk), "nombre", client["nombre"])
+          PY
           kill -TERM "$pid"
           wait "$pid" || test "$?" = 143
           trap - EXIT
