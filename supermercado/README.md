@@ -1,10 +1,15 @@
 # Supermercado API
 
+[Guía de instalación y pruebas](../README.md) · [English](../README.md#english)
+
+I used explicit DTOs and mappers to keep branch, product and sales responses separate from persistence.
+
+
 ## Introducción
 
 API REST para la gestión básica de una cadena de supermercados.
 
-Desarrollé este proyecto como práctica de backend con Java + Spring Boot, implementando una arquitectura más ordenada con entidades, DTOs —a diferencia de otros proyectos del portafolio—, services, repositorios y una clase Mapper para separar el modelo interno de lo que expone la API.
+Desarrollé este proyecto como práctica de backend con Java + Spring Boot, implementando una arquitectura más ordenada con entidades, DTOs, services, repositorios y una clase Mapper para separar el modelo interno de lo que expone la API.
 
 ## Descripción
 
@@ -19,7 +24,7 @@ Incluye operaciones CRUD para las entidades principales y una estructura pensada
 
 ## Stack
 
-- Java 21 (o versión compatible)
+- Java 25
 - Spring Boot
 - Spring Web
 - Spring Data JPA
@@ -54,7 +59,7 @@ supermercado/
 
 ## Requisitos
 
-- Java 21+ (o versión compatible con tu proyecto)
+- Java 25
 - Maven 3.9+
 - MySQL 8 (local o Docker)
 - Configuración de base de datos
@@ -76,6 +81,8 @@ spring.jpa.open-in-view=true
 **Aclaración:** Si ya usas Docker o una base local propia, podés reutilizarla cambiando solo URL, usuario y contraseña.
 
 ## Cómo correr el proyecto
+
+Ejecutá Maven desde la carpeta `supermercado/supermercado`. También podés usar [Docker Compose](../README.md) desde la raíz.
 
 1. Levantar MySQL (opcional con Docker)
 
