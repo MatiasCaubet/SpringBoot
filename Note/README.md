@@ -1,5 +1,10 @@
 # Notes App
 
+[Guía de instalación y pruebas](../README.md) · [English](../README.md#english)
+
+I built the REST API and React client to filter notes by both tag and archive status.
+
+
 Aplicación full stack para crear, editar, eliminar y organizar notas. Incluye soporte para archivar y desarchivar notas, además de tags para filtrar contenido.
 
 El proyecto está dividido en:
@@ -26,7 +31,7 @@ El contenido se guarda en una base de datos relacional (MySQL) mediante JPA/Hibe
 
 ### Backend
 
-- Java 21
+- Java 25
 - Spring Boot
 - Spring Web
 - Spring Data JPA
@@ -61,7 +66,7 @@ El contenido se guarda en una base de datos relacional (MySQL) mediante JPA/Hibe
 
 ### Backend
 
-- Java 21+
+- Java 25
 - Maven 3.9+
 - MySQL 8 (local o Docker)
 
@@ -103,6 +108,8 @@ jdbc:mysql://localhost:3306/notes?createDatabaseIfNotExist=true&useSSL=false&ser
 
 ## Cómo correr el proyecto
 
+Ejecutá Maven desde la carpeta `Note/backend`. También podés usar [Docker Compose](../README.md) desde la raíz.
+
 ## 1) Levantar MySQL (opción Docker)
 
 ```
@@ -128,7 +135,7 @@ Ubicate en la carpeta `backend` y definí las variables de entorno.
 $env:DB_URL="jdbc:mysql://localhost:3306/notes?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true"
 $env:DB_USER="notes_user"
 $env:DB_PASSWORD="tu_password"
-mvnspring-boot:run
+mvn spring-boot:run
 ```
 
 ### Linux / macOS (bash/zsh)
