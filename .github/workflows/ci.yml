@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   api:
     runs-on: ubuntu-latest
@@ -41,7 +44,7 @@ jobs:
       run:
         working-directory: ${{ matrix.dir }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-java@v5
@@ -58,7 +61,8 @@ jobs:
             org.jacoco:jacoco-maven-plugin:0.8.14:report
       - name: Check HTTP contracts against MySQL
         run: |
-          java -jar target/*.jar > "$RUNNER_TEMP/api.log" 2>&1 &
+          agent="$HOME/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar"
+          java -javaagent:"$agent"=destfile=target/jacoco.exec,append=true -jar target/*.jar > "$RUNNER_TEMP/api.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" || true' EXIT
           for i in {1..60}; do
@@ -69,7 +73,12 @@ jobs:
           base=http://localhost:8080
           curl -fsS "$base$ENDPOINT" | jq -e 'type == "array"'
           test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/no-such-route")" = 404
-      - uses: actions/upload-artifact@v4
+          kill -TERM "$pid"
+          wait "$pid" || test "$?" = 143
+          trap - EXIT
+          mvn -B -ntp org.jacoco:jacoco-maven-plugin:0.8.14:report
+          test -s target/site/jacoco/jacoco.xml
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: reports-${{ matrix.app }}
